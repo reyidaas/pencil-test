@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
+:root {
+  --ember-cream: #f7ece5;
+  --ember-black: #141414;
+  --ember-dark: #0f0f0f;
+  --ember-red: #d42b1e;
+  --ember-gray: #6b6160;
+  --ember-muted: #9e9390;
+  --ember-border: rgba(20, 20, 20, 0.14);
+  --ember-border-strong: rgba(20, 20, 20, 0.3);
+  --ember-light: #f0e6dd;
+  --ember-section-dark: #111111;
+
+  /* Keep legacy vars for compatibility */
+  --sea-ink: #141414;
+  --sea-ink-soft: #6b6160;
+  --lagoon: #d42b1e;
+  --lagoon-deep: #b52217;
+  --palm: #6b6160;
+  --sand: #f7ece5;
+  --foam: #f0e6dd;
+  --surface: rgba(247, 236, 229, 0.74);
+  --surface-strong: rgba(247, 236, 229, 0.9);
+  --line: var(--ember-border);
+  --inset-glint: rgba(255, 255, 255, 0.5);
+  --kicker: #d42b1e;
+  --bg-base: var(--ember-cream);
+  --header-bg: rgba(247, 236, 229, 0.92);
+  --chip-bg: rgba(255, 255, 255, 0.7);
+  --chip-line: rgba(20, 20, 20, 0.15);
+  --link-bg-hover: rgba(20, 20, 20, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ember-black);
+  font-family: var(--font-sans);
+  background-color: var(--ember-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: inherit;
+}
+
+code {
+  font-size: 0.9em;
+  border: 1px solid var(--ember-border);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+/* ── Layout ── */
+.page-wrap {
+  width: min(1200px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+/* ── Typography ── */
+.display-title {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 1.02;
+}
+
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--ember-border);
+  margin: 0;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember-gray);
+}
+
+/* ── Nav ── */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ember-black);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ember-red);
+}
+
+.nav-link.is-active {
+  color: var(--ember-red);
+}
+
+/* ── Buttons ── */
+.btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ember-red);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+  text-decoration: none;
+}
+
+.btn-red:hover {
+  background: #b52217;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ember-dark);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease;
+  text-decoration: none;
+}
+
+.btn-dark:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* ── Site Footer ── */
+.site-footer {
+  background: var(--ember-section-dark);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Animations ── */
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Legacy island-shell (kept for compat) ── */
+.island-shell {
+  border: 1px solid var(--ember-border);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.island-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+  color: var(--kicker);
+}
